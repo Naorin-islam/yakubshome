@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+  *, ::before, ::after {
+    border-color: var(--color-gray-200);
+  }
+}
+
+:root {
+  --background: #f6f8fc;
+  --foreground: #172033;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+.dashboard-card {
+  background: white;
+  border: 1px solid #e8edf4;
+  border-radius: 16px;
+}
+
+.page-title {
+  font-size: 25px;
+  font-weight: 700;
+  color: #172033;
+}
+
+.muted {
+  color: #8993a5;
+}
+
+.primary-button {
+  background: #176b55;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.primary-button:hover {
+  background: #10533f;
+}
+
+/* Night mode. Pages keep their normal color classes; the gray scale and the
+   pale tints are flipped here. Screen only, so bills and receipts print light. */
+@media screen {
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --background: #0f1513;
+    --foreground: #eef2f0;
+    --surface: #18211e;
+    --color-gray-50: #1f2a26;
+    --color-gray-100: #26332e;
+    --color-gray-200: #31403a;
+    --color-gray-400: #8a9992;
+    --color-gray-500: #a3b1aa;
+    --color-gray-600: #bac6c0;
+    --color-gray-700: #d0d9d4;
+    --color-gray-800: #e0e7e3;
+    --color-gray-900: #f2f6f4;
+    --color-emerald-50: #123529;
+    --color-red-50: #3d1c1c;
+    --color-red-100: #522424;
+    --color-amber-50: #3a2c10;
+    --color-blue-50: #17294a;
+  }
+
+  [data-theme="dark"] .bg-white, [data-theme="dark"] .dashboard-card { background-color: var(--surface); }
+  [data-theme="dark"] .dashboard-card { border-color: var(--color-gray-200); }
+  [data-theme="dark"] .page-title { color: var(--foreground); }
+  [data-theme="dark"] .bg-emerald-100, [data-theme="dark"] .hover\:bg-emerald-100:hover { background-color: #14513f; }
+  [data-theme="dark"] .text-emerald-600, [data-theme="dark"] .text-emerald-700 { color: var(--color-emerald-400); }
+  [data-theme="dark"] .text-emerald-800, [data-theme="dark"] .text-emerald-900 { color: var(--color-emerald-200); }
+  [data-theme="dark"] .text-red-500, [data-theme="dark"] .text-red-600, [data-theme="dark"] .text-red-700 { color: var(--color-red-400); }
+  [data-theme="dark"] .text-amber-600, [data-theme="dark"] .text-amber-700 { color: var(--color-amber-400); }
+  [data-theme="dark"] .text-blue-800 { color: var(--color-blue-200); }
+  [data-theme="dark"] .text-blue-600, [data-theme="dark"] .text-blue-700 { color: var(--color-blue-400); }
+  [data-theme="dark"] .hover\:text-emerald-700:hover { color: var(--color-emerald-400); }
+  [data-theme="dark"] .hover\:text-blue-600:hover { color: var(--color-blue-400); }
+  [data-theme="dark"] .hover\:text-red-600:hover { color: var(--color-red-400); }
+  [data-theme="dark"] .hover\:text-amber-600:hover { color: var(--color-amber-400); }
+}
