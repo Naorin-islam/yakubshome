@@ -64,11 +64,11 @@ export default function Sidebar({ role, open, onClose }: SidebarProps) {
   return (
     <>
       {open && (
-        <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={onClose} />
+        <div className="fade-in fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={onClose} />
       )}
 
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-gray-200 bg-white transition-transform lg:translate-x-0 print:hidden ${
+        className={`fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-gray-200 bg-white transition-transform duration-300 ease-out lg:translate-x-0 print:hidden ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -104,8 +104,9 @@ export default function Sidebar({ role, open, onClose }: SidebarProps) {
                 <Link
                   key={item.path}
                   href={item.path}
+                  aria-current={active ? "page" : undefined}
                   onClick={onClose}
-                  className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${
+                  className={`menu-link flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${
                     active
                       ? "bg-emerald-50 text-emerald-800"
                       : "text-gray-600 hover:bg-gray-50"

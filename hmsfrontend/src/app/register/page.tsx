@@ -84,7 +84,7 @@ export default function RegisterPage() {
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center bg-(--background) px-4 pb-10 pt-24">
       <AuthTopBar />
-      <div className="w-full max-w-xl rounded-3xl bg-white p-8 shadow-xl md:p-12">
+      <div className="auth-card w-full max-w-xl rounded-3xl bg-white p-8 shadow-xl md:p-12">
 
         <div className="mb-8 text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
@@ -100,7 +100,7 @@ export default function RegisterPage() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="stagger space-y-4">
           <div>
             <label className="mb-2 block text-sm font-medium">
               Full Name
@@ -188,7 +188,7 @@ export default function RegisterPage() {
           </div>
 
           {error && (
-            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+            <p key={error} role="alert" className="shake rounded-lg bg-red-50 p-3 text-sm text-red-600">
               {error}
             </p>
           )}

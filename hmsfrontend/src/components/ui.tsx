@@ -95,13 +95,13 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 print:static print:bg-white print:p-0"
+      className="modal-backdrop fade-in fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 print:static print:bg-white print:p-0"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
         role="dialog"
         aria-modal="true"
-        className={`my-10 w-full ${width} rounded-2xl bg-white p-6 shadow-xl print:my-0 print:shadow-none`}
+        className={`pop-in my-10 w-full ${width} rounded-2xl bg-white p-6 shadow-xl print:my-0 print:shadow-none`}
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
@@ -125,7 +125,7 @@ export function Modal({
 export function ErrorAlert({ message }: { message?: string }) {
   if (!message) return null;
   return (
-    <div className="flex items-start gap-2 rounded-xl bg-red-50 p-3 text-sm text-red-700">
+    <div key={message} role="alert" className="shake flex items-start gap-2 rounded-xl bg-red-50 p-3 text-sm text-red-700">
       <AlertCircle size={18} className="mt-0.5 shrink-0" />
       <span>{message}</span>
     </div>
@@ -135,7 +135,7 @@ export function ErrorAlert({ message }: { message?: string }) {
 export function SuccessAlert({ message }: { message?: string }) {
   if (!message) return null;
   return (
-    <div className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">{message}</div>
+    <div key={message} role="status" className="pop-in rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">{message}</div>
   );
 }
 

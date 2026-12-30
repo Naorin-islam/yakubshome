@@ -111,15 +111,15 @@ function DashboardContent() {
           <p className="mt-1 text-sm text-gray-500">Confirmed payments received</p>
 
           <div className="mt-6 flex h-52 items-end gap-3">
-            {data.income.map((item) => (
+            {data.income.map((item, i) => (
               <div key={item.month} className="flex flex-1 flex-col items-center gap-2">
                 <span className="text-xs font-semibold text-gray-700">
                   {item.amount ? formatCurrency(item.amount) : ""}
                 </span>
                 <div className="flex h-40 w-full items-end">
                   <div
-                    className="w-full rounded-t-lg bg-emerald-600"
-                    style={{ height: `${Math.max(2, (item.amount / maxIncome) * 100)}%` }}
+                    className="bar-grow w-full rounded-t-lg bg-emerald-600"
+                    style={{ height: `${Math.max(2, (item.amount / maxIncome) * 100)}%`, animationDelay: `${300 + i * 80}ms` }}
                     title={`${formatMonth(item.month)}: ${formatCurrency(item.amount)}`}
                   />
                 </div>

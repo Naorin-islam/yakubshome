@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BedDouble } from "lucide-react";
+import Reveal from "@/components/Reveal";
 import RoomCard from "@/components/RoomCard";
-import { EmptyState, ErrorAlert, FilterTabs, Loading, secondaryButton } from "@/components/ui";
+import { EmptyState, ErrorAlert, Loading } from "@/components/ui";
 import { useAuth } from "@/context/AuthContext";
 import type { PublicRoom } from "@/types";
 
@@ -30,23 +30,32 @@ export default function AvailableRooms({
   const shown = showAll ? matching : matching.slice(0, FIRST);
 
   return (
-    <section id="rooms" className="mx-auto max-w-7xl scroll-mt-16 px-5 py-16 md:px-10 md:py-20">
-      <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+    <section id="rooms" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-20 md:px-10 md:py-28">
+      <Reveal className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h2 className="font-serif text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">Available rooms</h2>
-          <p className="mt-3 text-gray-600">Open to everyone. You only need an account when you want to apply.</p>
+          <h2 className="text-3xl font-extrabold tracking-tight text-gray-900 md:text-5xl">Available rooms</h2>
+          <p className="mt-3 text-lg text-gray-600">You only need an account to apply.</p>
         </div>
         {types.length > 1 && (
-          <FilterTabs
-            value={type}
-            onChange={setType}
-            options={[
-              { value: "ALL", label: "All", count: all.length },
-              ...types.map((t) => ({ value: t, label: t, count: all.filter((r) => r.roomType === t).length })),
-            ]}
-          />
+          <div role="group" aria-label="Room type" className="flex flex-wrap gap-2">
+            {["ALL", ...types].map((t) => (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={type === t}
+                onClick={() => setType(t)}
+                className={`rounded-full border px-5 py-2.5 text-sm font-bold transition duration-300 ${
+                  type === t
+                    ? "border-gray-900 bg-gray-900 text-white dark:text-[#14110f]"
+                    : "border-gray-200 text-gray-600 hover:border-gray-900 hover:text-gray-900"
+                }`}
+              >
+                {t === "ALL" ? "All rooms" : t}
+              </button>
+            ))}
+          </div>
         )}
-      </div>
+      </Reveal>
 
       {loading ? (
         <Loading />
@@ -59,22 +68,26 @@ export default function AvailableRooms({
       ) : (
         <>
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {shown.map((room) => (
-              <RoomCard key={room.id} room={room}>
-                {(!user || user.role === "TENANT") && (
-                  <Link
-                    href={user ? "/tenant/rooms" : "/register"}
-                    className="primary-button mt-5 inline-flex items-center justify-center gap-2"
-                  >
-                    <BedDouble size={16} /> {user ? "Apply Now" : "Create Account to Apply"}
-                  </Link>
-                )}
-              </RoomCard>
+            {shown.map((room, i) => (
+              <Reveal key={room.id} delay={(i % 3) * 90}>
+                <div className="flex h-full transition duration-300 hover:-translate-y-1.5 [&>*]:w-full [&>*]:transition-shadow [&>*]:duration-300 hover:[&>*]:shadow-xl">
+                  <RoomCard room={room}>
+                    {(!user || user.role === "TENANT") && (
+                      <Link
+                        href={user ? "/tenant/rooms" : "/register"}
+                        className="mt-5 inline-flex h-12 items-center justify-center rounded-full border border-gray-900 font-bold text-gray-900 transition duration-300 hover:bg-gray-900 hover:text-white dark:hover:text-[#14110f]"
+                      >
+                        {user ? "Apply now" : "Create account to apply"}
+                      </Link>
+                    )}
+                  </RoomCard>
+                </div>
+              </Reveal>
             ))}
           </div>
           {matching.length > FIRST && (
             <div className="mt-8 text-center">
-              <button type="button" onClick={() => setShowAll(!showAll)} className={secondaryButton}>
+              <button type="button" onClick={() => setShowAll(!showAll)} className="h-14 rounded-full border border-gray-400 px-8 font-bold text-gray-900 transition duration-300 hover:-translate-y-0.5 hover:border-gray-900">
                 {showAll ? "Show fewer rooms" : `Show all ${matching.length} rooms`}
               </button>
             </div>

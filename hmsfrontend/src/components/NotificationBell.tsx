@@ -73,16 +73,17 @@ export default function NotificationBell() {
         aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"}
         className="relative rounded-xl border border-gray-200 bg-white p-2 text-gray-700 hover:bg-gray-50"
       >
-        <Bell size={20} />
+        {/* A new key restarts the ring when the unread count changes. */}
+        <Bell key={unread} size={20} className={unread > 0 ? "bell-ring" : ""} />
         {unread > 0 && (
-          <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-bold text-white">
+          <span key={`count-${unread}`} className="pop-in absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-bold text-white">
             {unread > 99 ? "99+" : unread}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="fixed inset-x-4 top-20 z-40 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96">
+        <div className="pop-in origin-top-right fixed inset-x-4 top-20 z-40 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96">
           <div className="flex items-center justify-between border-b px-4 py-3">
             <p className="font-bold text-gray-900">Notifications</p>
             {unread > 0 && (

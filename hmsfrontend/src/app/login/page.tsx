@@ -58,9 +58,9 @@ export default function LoginPage() {
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center bg-(--background) px-4 pb-10 pt-24">
       <AuthTopBar />
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl md:grid-cols-2">
+      <div className="auth-card grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl md:grid-cols-2">
 
-        <div className="hidden flex-col justify-between bg-emerald-800 p-12 text-white md:flex">
+        <div className="auth-panel relative isolate hidden flex-col justify-between overflow-hidden bg-emerald-800 p-12 text-white md:flex">
           <div>
             <Building2 size={42} />
             <h1 className="mt-8 text-3xl font-bold">
@@ -92,7 +92,7 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="stagger space-y-5">
             <div>
               <label className="mb-2 block text-sm font-medium text-gray-700">
                 Email or Username
@@ -145,7 +145,7 @@ export default function LoginPage() {
             </div>
 
             {error && (
-              <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+              <p key={error} role="alert" className="shake rounded-lg bg-red-50 p-3 text-sm text-red-600">
                 {error}
               </p>
             )}

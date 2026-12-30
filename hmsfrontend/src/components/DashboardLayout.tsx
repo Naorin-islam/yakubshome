@@ -51,7 +51,7 @@ export default function DashboardLayout({
 
       <div className="min-h-screen lg:ml-64">
         <Header onMenuClick={() => setSidebarOpen(true)} />
-        <main className="p-5 md:p-8">{children}</main>
+        <main className="app-main p-5 md:p-8">{children}</main>
       </div>
     </div>
   );
